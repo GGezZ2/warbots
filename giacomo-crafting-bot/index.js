@@ -35,7 +35,7 @@ const MINIERE_FILE =
     path.join(__dirname, "data", "miniere.json")
   : path.join(__dirname, "miniere.json"))
 const CRAFT_CHANNEL_ID = process.env.CRAFT_CHANNEL_ID?.trim() || ""
-const BETA_ROLE_NAME = process.env.BETA_ROLE_NAME?.trim() || "Beta"
+const BETA_ROLE_NAME = process.env.BETA_ROLE_NAME?.trim() || "Giocatore"
 const CRAFT_CONTROL_ROLE_NAME =
   process.env.CRAFT_CONTROL_ROLE_NAME?.trim() || "Craft Control"
 const BETA_ROLE_ID = process.env.BETA_ROLE_ID?.trim() || ""
@@ -2065,7 +2065,7 @@ async function handleReforgeCommand(interaction) {
   if (!interaction.guildId || interaction.guildId !== GUILD_ID) return replyError(interaction, "Usa questo comando nel server configurato.")
   const staffCommand = ["autorizza_riforgiatura", "revoca_riforgiatura"].includes(command)
   if (staffCommand && !(await requireCC(interaction))) return
-  if (!staffCommand && !isBeta(interaction.member)) return replyError(interaction, "Serve il ruolo Beta o Craft Control.")
+  if (!staffCommand && !isBeta(interaction.member)) return replyError(interaction, "Serve il ruolo Giocatore o Craft Control.")
   await interaction.deferReply({ ephemeral: command !== "riforgia" })
   try {
     if (command === "autorizza_riforgiatura") return await authorizeReforge(interaction)
@@ -3271,7 +3271,7 @@ async function handleCommand(interaction) {
     if (!isBeta(interaction.member)) {
       return replyError(
         interaction,
-        "Serve il ruolo Beta. Evidentemente la burocrazia ha ancora una funzione.",
+        "Serve il ruolo Giocatore. Evidentemente la burocrazia ha ancora una funzione.",
       )
     }
     if (!inCraftChannel(interaction)) {
