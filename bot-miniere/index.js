@@ -28,7 +28,7 @@ const GUILD_ID = process.env.GUILD_ID?.trim();
 
 const DB_PATH = process.env.WESTMARCH_DB_PATH || process.env.DB_PATH || "/data/westmarch.db";
 const NOME_BOT = "Grumni Picconaccia";
-const BETA_ROLE_NAME = "Beta";
+const BETA_ROLE_NAME = "Giocatore";
 const GM_ROLE_NAME = "gm-bot";
 
 if (!TOKEN || !CLIENT_ID || !GUILD_ID) {
